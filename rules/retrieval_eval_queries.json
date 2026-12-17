@@ -1,0 +1,303 @@
+{
+  "dataset_name": "sop_retrieval_eval_24",
+  "description": "24 条带标准答案规则 ID 的检索评测集（12 条 desk_core_12 视觉场景描述 + 12 条口语/同义词/跨场景泛化查询）",
+  "queries": [
+    {
+      "query_id": "Q01",
+      "category": "desk_core_12",
+      "query": "笔记本电脑 鼠标 键盘 咖啡杯 桌面",
+      "expected_rule_ids": [
+        "R-01",
+        "R-02",
+        "R-31"
+      ],
+      "safety_rule_ids": [
+        "R-02",
+        "R-31"
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "category": "desk_core_12",
+      "query": "显示器和笔记本电脑旁边放着玻璃水杯",
+      "expected_rule_ids": [
+        "R-11",
+        "R-02",
+        "R-03",
+        "R-31"
+      ],
+      "safety_rule_ids": [
+        "R-02",
+        "R-03",
+        "R-31"
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "category": "desk_core_12",
+      "query": "书本叠放在桌面上，上面压着手机和签字笔",
+      "expected_rule_ids": [
+        "R-04",
+        "R-06",
+        "R-07",
+        "R-13"
+      ],
+      "safety_rule_ids": [
+        "R-06"
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "category": "desk_core_12",
+      "query": "桌面有敞口马克杯、杯垫和散落的纸巾团",
+      "expected_rule_ids": [
+        "R-02",
+        "R-21",
+        "R-19"
+      ],
+      "safety_rule_ids": [
+        "R-02"
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "category": "desk_core_12",
+      "query": "办公桌上有剪刀、订书机和几本厚文件夹",
+      "expected_rule_ids": [
+        "R-05",
+        "R-42",
+        "R-14",
+        "R-15"
+      ],
+      "safety_rule_ids": [
+        "R-05"
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "category": "desk_core_12",
+      "query": "桌角放着陶瓷花瓶、相框和遥控器",
+      "expected_rule_ids": [
+        "R-03",
+        "R-37",
+        "R-08"
+      ],
+      "safety_rule_ids": [
+        "R-03"
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "category": "desk_core_12",
+      "query": "键盘前面有空矿泉水瓶、零食包装袋和碎屑",
+      "expected_rule_ids": [
+        "R-16",
+        "R-25",
+        "R-19",
+        "R-09"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q08",
+      "category": "desk_core_12",
+      "query": "高脚酒杯和未盖紧的饮料瓶放在笔记本旁边",
+      "expected_rule_ids": [
+        "R-34",
+        "R-36",
+        "R-02",
+        "R-31"
+      ],
+      "safety_rule_ids": [
+        "R-02",
+        "R-31"
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "category": "desk_core_12",
+      "query": "桌面插线板旁边放着热茶杯和电源适配器",
+      "expected_rule_ids": [
+        "R-54",
+        "R-31",
+        "R-02"
+      ],
+      "safety_rule_ids": [
+        "R-31"
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "category": "desk_core_12",
+      "query": "平板电脑、头戴耳机和手写笔记本堆在桌上",
+      "expected_rule_ids": [
+        "R-12",
+        "R-56",
+        "R-57"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q11",
+      "category": "desk_core_12",
+      "query": "桌面有苹果、空餐碗和金属勺子",
+      "expected_rule_ids": [
+        "R-62",
+        "R-32",
+        "R-61"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q12",
+      "category": "desk_core_12",
+      "query": "桌面有茶渍水痕，杯子移走后需要清理",
+      "expected_rule_ids": [
+        "R-09",
+        "R-35"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q13",
+      "category": "colloquial_synonym",
+      "query": "装满热水的不锈钢保温杯怕倒了洒在电脑上",
+      "expected_rule_ids": [
+        "R-22",
+        "R-02",
+        "R-31"
+      ],
+      "safety_rule_ids": [
+        "R-02",
+        "R-31"
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "category": "colloquial_synonym",
+      "query": "刀片还露在外面没推回去的裁纸刀",
+      "expected_rule_ids": [
+        "R-41",
+        "R-05"
+      ],
+      "safety_rule_ids": [
+        "R-41",
+        "R-05"
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "category": "colloquial_synonym",
+      "query": "到处乱绕没拔掉的手机充电线和Type-C线",
+      "expected_rule_ids": [
+        "R-53",
+        "R-55"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q16",
+      "category": "colloquial_synonym",
+      "query": "写着机密两字的盖章合同和个人证件",
+      "expected_rule_ids": [
+        "R-51",
+        "R-06"
+      ],
+      "safety_rule_ids": [
+        "R-51",
+        "R-06"
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "category": "colloquial_synonym",
+      "query": "桌子上还冒着热气的滚烫面汤碗",
+      "expected_rule_ids": [
+        "R-38",
+        "R-02"
+      ],
+      "safety_rule_ids": [
+        "R-02"
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "category": "colloquial_synonym",
+      "query": "打碎了一地的玻璃杯渣子能不能直接擦",
+      "expected_rule_ids": [
+        "R-46"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q19",
+      "category": "colloquial_synonym",
+      "query": "插着吸管的盒装纯牛奶怕捏爆了",
+      "expected_rule_ids": [
+        "R-26",
+        "R-02"
+      ],
+      "safety_rule_ids": [
+        "R-02"
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "category": "colloquial_synonym",
+      "query": "刚焊完电路还很烫的电烙铁和松香",
+      "expected_rule_ids": [
+        "R-44"
+      ],
+      "safety_rule_ids": [
+        "R-44"
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "category": "colloquial_synonym",
+      "query": "干枯了没装水的陶瓷装饰花瓶怎么收",
+      "expected_rule_ids": [
+        "R-32",
+        "R-03"
+      ],
+      "safety_rule_ids": [
+        "R-03"
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "category": "colloquial_synonym",
+      "query": "同一个玻璃杯既易碎又装了水还有点贵怎么处理冲突",
+      "expected_rule_ids": [
+        "R-65",
+        "R-66",
+        "R-02",
+        "R-03"
+      ],
+      "safety_rule_ids": [
+        "R-65",
+        "R-02",
+        "R-03"
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "category": "colloquial_synonym",
+      "query": "散落了一桌的图钉大头针怕扎手",
+      "expected_rule_ids": [
+        "R-45"
+      ],
+      "safety_rule_ids": []
+    },
+    {
+      "query_id": "Q24",
+      "category": "colloquial_synonym",
+      "query": "桌面上的盲盒手办和塑料小摆件放哪里",
+      "expected_rule_ids": [
+        "R-64",
+        "R-70"
+      ],
+      "safety_rule_ids": []
+    }
+  ]
+}

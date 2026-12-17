@@ -1,0 +1,75 @@
+# Example configuration for vl-workflow-planner
+# Copy to model_config.yaml and edit. See README.md for details.
+# Safe defaults: local inference at 127.0.0.1, no real remote host/credentials.
+
+active_profile: local_vl
+
+profiles:
+  local_vl:
+    provider: openai_compatible
+    base_url: "http://127.0.0.1:11434/v1"
+    api_key: "local"
+    model: "qwen3-vl:4b"        # any locally available VL model
+    max_image_size: 512
+    num_ctx: 4096
+    temperature: 0.1
+    max_tokens: 1536
+    bbox_format: "norm_1000"
+    timeout_sec: 180
+    max_retries: 1
+    disable_thinking: true
+
+  remote_vl:
+    provider: openai_compatible
+    base_url: "http://<YOUR_SERVER_HOST>:8001/v1"
+    api_key: "EMPTY"
+    model: "vl-model"
+    max_image_size: 1024
+    num_ctx: 8192
+    temperature: 0.1
+    max_tokens: 4096
+    bbox_format: "norm_1000"
+    timeout_sec: 240
+    max_retries: 1
+    disable_thinking: true
+
+remote_control:
+  profile: remote_vl
+  host: "<YOUR_SERVER_HOST>"
+  port: 8001
+  model_alias: "vl-model"
+  required_cmdline_markers: ["llama-server", "vl-model"]
+  ssh_target: ""               # or set VL_REMOTE_SSH_TARGET
+  ssh_key: ""                  # or set VL_REMOTE_SSH_KEY
+  connect_timeout_sec: 5
+  ssh_timeout_sec: 15
+  release_grace_sec: 3
+  release_timeout_sec: 15
+  start_ready_timeout_sec: 120
+  start_ssh_timeout_sec: 30
+  poll_interval_sec: 2
+  management_url: ""
+  remote_workdir: "/opt/vl-server"
+  remote_llama_bin: "/opt/vl-server/bin/llama-server"
+  remote_model_path: "/models/vl-model.gguf"
+  remote_mmproj_path: "/models/mmproj-F16.gguf"
+  remote_log_path: "/tmp/vl_server.log"
+  remote_ld_library_path: ""
+  remote_server_args: "-c 32768 -ngl 999"
+  min_free_vram_mb: 20000
+  failure_log_tail_lines: 30
+
+rag:
+  retriever_type: bm25   # bm25 needs no ONNX/FAISS extras; set hybrid for dense retrieval
+  kb_path: "rules/sop_long_kb.json"
+  index_dir: "outputs/rag_index"
+  top_k: 8
+  rrf_k: 60
+  include_mandatory: true
+  embedding:
+    provider: "local_onnx"
+    model_dir: "models/embed_cache"
+    onnx_file: "onnx/model_quantized.onnx"
+    max_length: 192
+    ollama_base_url: "http://127.0.0.1:11434"
+    ollama_model: "bge-m3"

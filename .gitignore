@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environments & secrets
+.venv/
+venv/
+.env
+.env.*
+*.log
+
+# Local private config and credentials
+config/model_config.local.yaml
+config/*.local.yaml
+*.pem
+id_rsa*
+
+# Generated outputs (real captures / remote control artifacts / vector index)
+outputs/captures_435i/
+outputs/remote_control_scripts/
+outputs/rag_index/
+outputs/camera_captures/
+outputs/local_*/
+outputs/remote_*/
+outputs/report/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

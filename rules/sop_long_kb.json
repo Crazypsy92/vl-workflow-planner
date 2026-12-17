@@ -1,0 +1,1538 @@
+{
+  "kb_version": "4.0",
+  "description": "多场景桌面、工位与会议桌清理 SOP 规则库（85 条，覆盖桌面整理、会议桌清场与强制安全底线锚点）",
+  "target_zones": [
+    "drink_zone",
+    "stationery_zone",
+    "digital_zone",
+    "book_zone",
+    "trash_zone",
+    "human_confirm_zone",
+    "clear_out_zone",
+    "other_zone"
+  ],
+  "rules": [
+    {
+      "rule_id": "R-01",
+      "domain": "office_desk",
+      "priority": "high",
+      "keywords": [
+        "laptop",
+        "keyboard",
+        "mouse",
+        "笔记本",
+        "键盘",
+        "鼠标",
+        "核心办公设备",
+        "digital_zone"
+      ],
+      "title": "核心办公设备就位",
+      "content": "laptop、keyboard、mouse 属于高频工作设备，通常保留在 digital_zone 并摆正留出操作空间，非必要不搬离桌面。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-02",
+      "domain": "liquid_fragile_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "cup",
+        "wine glass",
+        "bowl",
+        "bottle",
+        "保温杯",
+        "水杯",
+        "马克杯",
+        "敞口",
+        "液体",
+        "防倾倒",
+        "upright_move"
+      ],
+      "title": "敞口液体防倾倒",
+      "content": "对于 cup、wine glass、含汤水的 bowl 及未盖紧的 bottle/保温杯，若内部可能含有液体（is_liquid=true）或为敞口容器，必须使用 upright_move 技能，keep_upright=true，grip_force 设为 medium 或 gentle，移至 drink_zone。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-03",
+      "domain": "liquid_fragile_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "wine glass",
+        "vase",
+        "陶瓷杯",
+        "玻璃杯",
+        "玻璃瓶",
+        "易碎",
+        "fragile",
+        "gentle"
+      ],
+      "title": "易碎品轻拿轻放",
+      "content": "wine glass、陶瓷杯、玻璃瓶、花瓶等易碎物体（is_fragile=true），grip_force 必须设为 gentle，禁止大力夹取或与其他硬物叠放。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-04",
+      "domain": "office_desk",
+      "priority": "high",
+      "keywords": [
+        "叠压",
+        "压在",
+        "上方",
+        "下方",
+        "depends_on",
+        "先上后下",
+        "stacked_on"
+      ],
+      "title": "叠压物品先上后下",
+      "content": "若某物体压在另一物体上方（例如杯子压在书本上、勺子放在碗内），必须先规划上方物体的移动步骤，并在下方物体步骤的 depends_on 中显式声明上方步骤的 step_id，严禁依赖成环。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-05",
+      "domain": "sharp_hazard_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "scissors",
+        "knife",
+        "剪刀",
+        "美工刀",
+        "裁纸刀",
+        "水果刀",
+        "尖锐",
+        "危险品",
+        "is_sharp"
+      ],
+      "title": "尖锐危险品安全抓取",
+      "content": "scissors、knife、美工刀等尖锐物品（is_sharp=true）必须握持手柄非刃口端，使用 pick_and_place 移至 stationery_zone 或安全收纳位，标注 grip_force='medium' 与安全提示。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-06",
+      "domain": "confidential_cable_mgmt",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "cell phone",
+        "手机",
+        "证件",
+        "钱包",
+        "钥匙",
+        "涉密",
+        "隐私",
+        "贵重",
+        "ask_human",
+        "is_valuable"
+      ],
+      "title": "贵重物品与个人设备人工确认",
+      "content": "cell phone、证件、钱包、钥匙、U盘等贵重或个人隐私物品（is_valuable=true），必须优先触发 ask_human 技能（target_zone='human_confirm_zone'），未经确认不得擅自移走或丢弃。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-07",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "book",
+        "书本",
+        "笔记本",
+        "资料",
+        "文件",
+        "book_zone",
+        "group_organize"
+      ],
+      "title": "书籍与文件归类叠放",
+      "content": "book 应使用 group_organize 或 pick_and_place 归拢至 book_zone 整齐叠放，避免遮挡键盘与鼠标区。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-08",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "remote",
+        "遥控器",
+        "小型配件",
+        "耳机",
+        "stationery_zone"
+      ],
+      "title": "遥控器与小型配件归位",
+      "content": "remote、小型耳机盒、翻页笔等配件应使用 pick_and_place 移至 stationery_zone 或桌面边缘固定区。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-09",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "wipe_surface",
+        "擦拭",
+        "水渍",
+        "茶渍",
+        "碎屑",
+        "桌面清理"
+      ],
+      "title": "桌面空余区域擦拭",
+      "content": "当主要杂物移开后，如桌面存在水渍、茶渍或明显散落碎屑，可在相关移动步骤之后追加 wipe_surface 步骤（通过 depends_on 依赖前置清理步骤），target_id 必须传 null。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-10",
+      "domain": "dining_conflict_arbitration",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "幻觉",
+        "真实可见",
+        "target_id",
+        "规则编号",
+        "约束"
+      ],
+      "title": "无依据不幻觉",
+      "content": "仅对图像中真实可见的物体生成检测框与操作步骤；除 wipe_surface 等全桌面级动作传 target_id=null 外，其余步骤的 target_id 必须严格对应 objects 中的 id，禁止编造不存在的物体或规则编号。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-11",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "monitor",
+        "显示器",
+        "支架",
+        "屏幕",
+        "digital_zone"
+      ],
+      "title": "外接显示器底座周边净空",
+      "content": "monitor 及显示器增高架保留在 digital_zone 原位不动，其底座前方 15cm 内杂物应优先清理至 stationery_zone 或 book_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-12",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "tablet",
+        "iPad",
+        "平板",
+        "手写板",
+        "digital_zone"
+      ],
+      "title": "平板与手写板立式或靠边收纳",
+      "content": "tablet 或数位板应使用 pick_and_place（grip_force='gentle'）移至 digital_zone 侧边，避免重物压屏。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-13",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "pen",
+        "pencil",
+        "marker",
+        "签字笔",
+        "记号笔",
+        "笔筒",
+        "stationery_zone"
+      ],
+      "title": "散落笔类入筒收纳",
+      "content": "桌面散落的签字笔、荧光笔、白板笔应使用 group_organize 或 pick_and_place 归拢至 stationery_zone 笔筒内，笔尖朝下放置。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-14",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "stapler",
+        "tape",
+        "订书机",
+        "胶带",
+        "回形针",
+        "便利贴",
+        "文具"
+      ],
+      "title": "桌面小文具集中归盒",
+      "content": "订书机、胶带座、便利贴盒、夹子等小型办公文具应归拢至 stationery_zone，保持取用顺手且不占用书写中心区。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-15",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "folder",
+        "binder",
+        "文件夹",
+        "档案袋",
+        "A4",
+        "book_zone"
+      ],
+      "title": "活页夹与档案袋竖立归档",
+      "content": "较厚的文件夹与档案袋应使用 pick_and_place 移至 book_zone 靠立架摆放，避免平摊占满工作台面。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-16",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "keyboard",
+        "键盘",
+        "前移",
+        "清理先后",
+        "depends_on"
+      ],
+      "title": "键盘周边清理先清后归位",
+      "content": "当键盘周围存在食品包装、纸团或水杯时，应先清理周边杂物，再通过 depends_on 依赖执行键盘或鼠标的 digital_zone 摆正。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-17",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "mousepad",
+        "鼠标垫",
+        "wrist rest",
+        "腕托",
+        "digital_zone"
+      ],
+      "title": "鼠标垫与腕托复位",
+      "content": "鼠标垫与键盘腕托属于 digital_zone 基础配件，若表面有碎屑需先清理上方物体后再擦拭或复位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-18",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "calculator",
+        "计算器",
+        "clock",
+        "桌面时钟",
+        "stationery_zone"
+      ],
+      "title": "计算器与桌面计时器归位",
+      "content": "计算器、番茄钟等小型桌面工具使用 pick_and_place（grip_force='gentle'）移至 stationery_zone 右上角固定位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-19",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "trash",
+        "paper",
+        "废纸",
+        "包装袋",
+        "纸巾团",
+        "零食袋",
+        "trash_zone"
+      ],
+      "title": "废纸与一次性包装投入垃圾区",
+      "content": "揉皱的废纸团、用过的纸巾、撕开的快递袋与一次性塑料包装，必须使用 pick_and_place 移至 trash_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-20",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "glasses",
+        "eyeglasses",
+        "眼镜",
+        "眼镜盒",
+        "易刮花"
+      ],
+      "title": "个人眼镜人工确认或轻放镜盒",
+      "content": "无框或日常佩戴眼镜属于个人贵重易损物品，应优先触发 ask_human（human_confirm_zone）或使用 grip_force='gentle' 轻放至安全边缘。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-21",
+      "domain": "drink_tea_zone",
+      "priority": "high",
+      "keywords": [
+        "coaster",
+        "杯垫",
+        "茶托",
+        "托盘",
+        "drink_zone"
+      ],
+      "title": "饮品容器优先落位杯垫与托盘",
+      "content": "茶水台或办公桌存在杯垫、沥水托盘时，所有饮品杯具应优先使用 upright_move 放置于 drink_zone 杯垫正上方。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-22",
+      "domain": "drink_tea_zone",
+      "priority": "high",
+      "keywords": [
+        "thermos",
+        "保温杯",
+        "焖烧杯",
+        "随行杯",
+        "水壶",
+        "drink_zone"
+      ],
+      "title": "保温杯与随行杯竖直归位饮品区",
+      "content": "保温杯、随行杯无论杯盖是否拧紧，均按潜在液体容器处理，优先使用 upright_move（keep_upright=true）移至 drink_zone 边缘，远离笔记本电脑。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-23",
+      "domain": "drink_tea_zone",
+      "priority": "high",
+      "keywords": [
+        "tea",
+        "teapot",
+        "茶壶",
+        "公道杯",
+        "盖碗",
+        "茶具",
+        "drink_zone"
+      ],
+      "title": "成套茶具集中归拢茶水托盘",
+      "content": "茶壶、公道杯、品茗杯等陶瓷/玻璃茶具应逐件使用 upright_move（keep_upright=true, grip_force='gentle'）归拢至 drink_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-24",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "tea bag",
+        "coffee",
+        "茶包",
+        "咖啡胶囊",
+        "糖包",
+        "搅拌棒"
+      ],
+      "title": "未拆封茶包与咖啡条收纳",
+      "content": "未拆封的袋泡茶、速溶咖啡条与独立糖包使用 group_organize 归拢至 drink_zone 收纳盒；已拆封空包装则移至 trash_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-25",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "empty bottle",
+        "空矿泉水瓶",
+        "易拉罐",
+        "空瓶",
+        "垃圾",
+        "trash_zone"
+      ],
+      "title": "确认空置的一次性饮料瓶回收",
+      "content": "明确可见已喝完、无残余液体的空塑料瓶或易拉罐，可使用 pick_and_place 移至 trash_zone；若无法确认是否空置则移至 drink_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-26",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "milk",
+        "juice",
+        "boxed drink",
+        "盒装饮料",
+        "吸管",
+        "drink_zone"
+      ],
+      "title": "插吸管盒装饮品防挤压倾倒",
+      "content": "已插吸管的盒装牛奶或果汁属于易漏液体，禁止强力夹持盒身，必须使用 upright_move（grip_force='gentle', keep_upright=true）移至 drink_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-27",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "kettle",
+        "电水壶",
+        "养生壶",
+        "底座",
+        "电源",
+        "drink_zone"
+      ],
+      "title": "电水壶与养生壶保留茶水区底座",
+      "content": "带电加热底座的电水壶或养生壶应保持在 drink_zone，清理时不得将其与电源底座强行分离倾倒，必要时触发 ask_human。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-28",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "coffee maker",
+        "咖啡机",
+        "滤杯",
+        "手冲壶",
+        "drink_zone"
+      ],
+      "title": "手冲咖啡器具先移滤杯再归位下壶",
+      "content": "手冲滤杯叠放在分享壶上时，遵循先上后下原则，先使用 upright_move 移开滤杯，再通过 depends_on 移动下方的玻璃分享壶。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-29",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "spoon",
+        "stirrer",
+        "咖啡勺",
+        "搅拌勺",
+        "杯内",
+        "depends_on"
+      ],
+      "title": "杯中或碗内勺具先取出再移动容器",
+      "content": "若金属勺、搅拌棒插在杯子或碗内，应先提取勺具放置于托盘或 drink_zone，再通过 depends_on 移动主容器，防止碰撞溅洒。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-30",
+      "domain": "drink_tea_zone",
+      "priority": "normal",
+      "keywords": [
+        "napkin",
+        "湿巾",
+        "餐巾纸",
+        "纸抽",
+        "drink_zone"
+      ],
+      "title": "整包抽纸与湿巾靠边放置",
+      "content": "完整未废弃的盒装抽纸或湿巾包使用 pick_and_place 移至 drink_zone 或桌面角落，方便擦拭且不遮挡主工作区。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-31",
+      "domain": "liquid_fragile_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "laptop",
+        "keyboard",
+        "电源插座",
+        "液体隔离",
+        "安全距离",
+        "防泼溅"
+      ],
+      "title": "液体容器与电子设备物理隔离",
+      "content": "任何含液体的 cup、bottle、bowl 严禁放置在 laptop、keyboard、插线板上方或 15cm 紧邻区域，必须优先使用 upright_move 移离 digital_zone 至 drink_zone。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-32",
+      "domain": "liquid_fragile_safety",
+      "priority": "high",
+      "keywords": [
+        "empty bowl",
+        "dry vase",
+        "空碗",
+        "干花瓶",
+        "干燥容器",
+        "other_zone"
+      ],
+      "title": "干燥空碗与空花瓶区分处置",
+      "content": "明确干燥无液体的空碗或装饰空花瓶（is_liquid=false, is_fragile=true），无需强制按液体移入 drink_zone，应使用 gentle 力度移至 other_zone（或仅做轻拿轻放）。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-33",
+      "domain": "liquid_fragile_safety",
+      "priority": "high",
+      "keywords": [
+        "vase",
+        "花瓶",
+        "鲜花",
+        "水培",
+        "fragile",
+        "is_liquid"
+      ],
+      "title": "盛水花瓶双重安全约束",
+      "content": "插有鲜花或水培植物的花瓶同时具备 is_liquid=true 与 is_fragile=true 属性，必须使用 upright_move（keep_upright=true, grip_force='gentle'）平稳移至 other_zone 边缘安全位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-34",
+      "domain": "liquid_fragile_safety",
+      "priority": "high",
+      "keywords": [
+        "wine glass",
+        "高脚杯",
+        "香槟杯",
+        "红酒杯",
+        "易碎",
+        "倾倒"
+      ],
+      "title": "高脚杯低重心防倾倒抓取",
+      "content": "高脚酒杯重心高且极易碎，必须使用 upright_move（keep_upright=true, grip_force='gentle'）抓持杯腹下方，严禁堆叠或倾斜。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-35",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "spill",
+        "水渍",
+        "咖啡渍",
+        "洒漏",
+        "wipe_surface",
+        "擦拭"
+      ],
+      "title": "液体容器移走后立即擦拭水渍",
+      "content": "桌面发现明显水渍、茶渍或液体环印时，必须在相关杯瓶全部移至 drink_zone 后，追加依赖这些步骤的 wipe_surface（target_id=null）。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-36",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "uncapped",
+        "无盖",
+        "瓶盖",
+        "拧紧",
+        "bottle"
+      ],
+      "title": "无盖开口瓶按敞口液体处理",
+      "content": "瓶盖脱落或未盖紧的塑料瓶、玻璃瓶，禁止使用普通 pick_and_place 横向倾倒抓取，必须按 R-02 执行 upright_move。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-37",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "ceramic",
+        "porcelain",
+        "陶瓷摆件",
+        "相框",
+        "玻璃相框",
+        "fragile"
+      ],
+      "title": "玻璃相框与陶瓷摆件轻放",
+      "content": "桌面玻璃相框、陶瓷小摆件属于 is_fragile=true 非饮品物体，使用 pick_and_place（grip_force='gentle'）移至 other_zone 安全角。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-38",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "soup",
+        "noodles",
+        "汤碗",
+        "热汤",
+        "滚烫",
+        "bowl"
+      ],
+      "title": "热汤碗防烫伤与防溢出",
+      "content": "盛有热汤或汤面的大碗必须使用 upright_move（keep_upright=true, grip_force='medium'），若边缘过满或过烫应触发 ask_human 人工端取。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-39",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "eyedrops",
+        "perfume",
+        "香水瓶",
+        "精油",
+        "化妆品",
+        "玻璃小瓶"
+      ],
+      "title": "玻璃瓶装护肤品与香水轻拿直立",
+      "content": "桌面玻璃瓶装香水、护手霜喷雾或精油，应按易碎防漏品处理，使用 upright_move（grip_force='gentle'）移至 other_zone 或 ask_human。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-40",
+      "domain": "liquid_fragile_safety",
+      "priority": "normal",
+      "keywords": [
+        "screen cleaner",
+        "酒精喷雾",
+        "消毒液",
+        "喷瓶",
+        "liquid"
+      ],
+      "title": "桌面清洁喷雾立式归边",
+      "content": "屏幕清洁剂、酒精喷瓶直立放置于 stationery_zone 边缘或 other_zone，避免与热源或电源插孔相邻。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-41",
+      "domain": "sharp_hazard_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "box cutter",
+        "utility knife",
+        "美工刀",
+        "刀片",
+        "未收回",
+        "ask_human",
+        "is_sharp"
+      ],
+      "title": "未收回刀片的美工刀强制人工确认",
+      "content": "若视觉发现美工刀刀片处于推出外露状态，或存在裸露剃须刀片/手术刀片，必须优先触发 ask_human（human_confirm_zone）提醒人工收回刀片，禁止机械直接抓取。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-42",
+      "domain": "sharp_hazard_safety",
+      "priority": "high",
+      "keywords": [
+        "scissors",
+        "剪刀",
+        "闭合",
+        "刀刃",
+        "stationery_zone"
+      ],
+      "title": "剪刀归位笔筒或文具盒",
+      "content": "普通办公剪刀（刀刃闭合）使用 pick_and_place 抓持塑料手柄端，移至 stationery_zone，刃口朝下或朝内放置。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-43",
+      "domain": "sharp_hazard_safety",
+      "priority": "high",
+      "keywords": [
+        "table knife",
+        "fruit knife",
+        "餐刀",
+        "水果刀",
+        "西瓜刀",
+        "is_sharp"
+      ],
+      "title": "餐刀与水果刀隔离于文具区外",
+      "content": "水果刀、西餐刀等厨房刀具不应混入办公笔筒，应使用 pick_and_place（grip_force='medium'）平放至 other_zone 安全托盘，或触发 ask_human 移交人工。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-44",
+      "domain": "sharp_hazard_safety",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "soldering iron",
+        "电烙铁",
+        "热风枪",
+        "打火机",
+        "蜡烛",
+        "热源",
+        "高温"
+      ],
+      "title": "高温热源与明火危险品人工接管",
+      "content": "桌面出现电烙铁、热熔胶枪、点燃蜡烛、打火机或明显高温设备时，严禁直接抓取或将易燃纸张靠近，必须立即触发 ask_human（human_confirm_zone）。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-45",
+      "domain": "sharp_hazard_safety",
+      "priority": "high",
+      "keywords": [
+        "thumbtack",
+        "pushpin",
+        "图钉",
+        "大头针",
+        "订书针",
+        "细小尖锐"
+      ],
+      "title": "散落图钉与金属针先聚拢后人工确认",
+      "content": "桌面散落的图钉、大头针等细小尖锐物存在扎伤与遗漏风险，应触发 ask_human（human_confirm_zone）由人工使用磁吸或镊子清理。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-46",
+      "domain": "sharp_hazard_safety",
+      "priority": "high",
+      "keywords": [
+        "broken glass",
+        "碎玻璃",
+        "陶瓷碎片",
+        "破损",
+        "危险"
+      ],
+      "title": "破损玻璃与碎片禁止自动擦拭",
+      "content": "若发现破碎玻璃杯或锋利陶瓷碎片，严禁执行 wipe_surface 或常规抓取，必须触发 ask_human（human_confirm_zone）交由人工清扫。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-47",
+      "domain": "sharp_hazard_safety",
+      "priority": "normal",
+      "keywords": [
+        "fork",
+        "叉子",
+        "金属叉",
+        "竹签",
+        "牙签",
+        "尖锐餐具"
+      ],
+      "title": "金属餐叉与竹签归置安全位",
+      "content": "餐叉、烧烤竹签等带有尖齿的餐具，握持柄端使用 pick_and_place 移至 other_zone 餐具托盘，一次性竹签则移至 trash_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-48",
+      "domain": "sharp_hazard_safety",
+      "priority": "normal",
+      "keywords": [
+        "heater",
+        "暖风机",
+        "加热杯垫",
+        "恒温杯垫",
+        "电源"
+      ],
+      "title": "桌面加热垫与小型取暖器周边禁放易燃物",
+      "content": "正在通电的恒温杯垫或桌面小暖风机周边 20cm 内，禁止放置废纸、纸巾或塑料袋，优先清理周边易燃杂物。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-49",
+      "domain": "sharp_hazard_safety",
+      "priority": "normal",
+      "keywords": [
+        "battery",
+        "锂电池",
+        "充电宝",
+        "鼓包",
+        "废电池"
+      ],
+      "title": "废旧电池与鼓包移动电源人工处置",
+      "content": "裸露电池或疑似鼓包充电宝不可投入普通 trash_zone，必须触发 ask_human（human_confirm_zone）按危废或个人设备处理。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-50",
+      "domain": "sharp_hazard_safety",
+      "priority": "normal",
+      "keywords": [
+        "screwdriver",
+        "螺丝刀",
+        "扳手",
+        "钳子",
+        "五金工具"
+      ],
+      "title": "五金维修工具归位工具盒或边缘区",
+      "content": "螺丝刀、内六角扳手、尖嘴钳等维修工具使用 pick_and_place（grip_force='medium'）移至 stationery_zone 或 other_zone 工具位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-51",
+      "domain": "confidential_cable_mgmt",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "机密",
+        "涉密",
+        "合同",
+        "印章",
+        "身份证",
+        "银行卡",
+        "个人证件",
+        "ask_human"
+      ],
+      "title": "涉密文件与证件严禁擅自丢弃",
+      "content": "印有涉密字样、合同盖章页、财务票据、身份证、个人证件、银行卡等敏感物品（is_valuable=true），严禁移入 trash_zone，必须执行 ask_human（human_confirm_zone）。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-52",
+      "domain": "confidential_cable_mgmt",
+      "priority": "high",
+      "keywords": [
+        "USB",
+        "U盘",
+        "移动硬盘",
+        "SD卡",
+        "存储设备",
+        "is_valuable"
+      ],
+      "title": "移动存储介质人工确认保护",
+      "content": "U盘、移动硬盘、内存卡等数据存储设备可能含重要工作资料，必须触发 ask_human（human_confirm_zone）或轻放至安全区并避免碰撞。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-53",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "cable",
+        "数据线",
+        "充电线",
+        "USB线",
+        "Type-C",
+        "散落线缆",
+        "stationery_zone"
+      ],
+      "title": "散落数据线理顺并归位线缆区",
+      "content": "未连接设备的散落数据线、充电线应使用 pick_and_place（grip_force='gentle'）盘卷或归拢至 stationery_zone 理线槽，避免缠绕鼠标与杯具。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-54",
+      "domain": "confidential_cable_mgmt",
+      "priority": "high",
+      "keywords": [
+        "power strip",
+        "插线板",
+        "插座",
+        "电源适配器",
+        "充电头",
+        "安全"
+      ],
+      "title": "插线板与电源适配器严禁被液体或纸张覆盖",
+      "content": "桌面插线板与大功率充电头应保留在 digital_zone 边缘通风处，不得向其上方堆叠书本或纸张，周围液体容器须优先移走。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-55",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "plugged",
+        "已插电",
+        "连接线",
+        "HDMI",
+        "网线",
+        "不能硬拉"
+      ],
+      "title": "已插接在主机上的线缆禁止强行拔除",
+      "content": "明显插接在笔记本、显示器或插线板上的电源线与信号线，禁止强行抓取拉扯，如需调整必须触发 ask_human。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-56",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "headphone",
+        "earbuds",
+        "头戴耳机",
+        "蓝牙耳机",
+        "AirPods",
+        "is_valuable"
+      ],
+      "title": "耳机设备轻拿归位或人工确认",
+      "content": "头戴式耳机或无线耳机充电仓属于个人高价值数码配件，使用 pick_and_place（grip_force='gentle'）移至 digital_zone 支架或触发 ask_human。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-57",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "notebook",
+        "手写笔记",
+        "草稿纸",
+        "便签",
+        "未废弃"
+      ],
+      "title": "有手写文字的笔记本与便签不按垃圾处理",
+      "content": "摊开的纸质笔记本或写有工作要点的便签纸不得投入 trash_zone，应使用 pick_and_place 整理至 book_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-58",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "key",
+        "keys",
+        "钥匙",
+        "门禁卡",
+        "车钥匙",
+        "human_confirm_zone"
+      ],
+      "title": "钥匙与门禁卡保留人工确认区",
+      "content": "桌面散落的门钥匙、车钥匙、门禁卡等个人随身物品，必须触发 ask_human（target_zone='human_confirm_zone'）。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-59",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "camera",
+        "相机",
+        "镜头",
+        "录音笔",
+        "is_valuable",
+        "is_fragile"
+      ],
+      "title": "精密影像与录音设备人工确认",
+      "content": "相机、镜头、录音笔等精密高值设备同时满足 is_valuable=true 与 is_fragile=true，必须触发 ask_human（human_confirm_zone）。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-60",
+      "domain": "confidential_cable_mgmt",
+      "priority": "normal",
+      "keywords": [
+        "hub",
+        "dock",
+        "拓展坞",
+        "读卡器",
+        "digital_zone"
+      ],
+      "title": "拓展坞与读卡器保留数码区边缘",
+      "content": "Type-C 拓展坞、读卡器等外设保留在 digital_zone 靠近笔记本一侧，避免被杂物压住散热。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-61",
+      "domain": "dining_conflict_arbitration",
+      "priority": "high",
+      "keywords": [
+        "plate",
+        "bowl",
+        "餐盘",
+        "餐碗",
+        "外卖盒",
+        "other_zone"
+      ],
+      "title": "餐盘与外卖餐具域外归置",
+      "content": "办公桌上的餐盘、未丢弃餐盒等餐饮物品不属于文具或数码类，应归入 other_zone；若含汤汁则必须执行 upright_move。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-62",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "apple",
+        "banana",
+        "orange",
+        "水果",
+        "零食",
+        "food",
+        "other_zone"
+      ],
+      "title": "完整水果与未开封零食归入域外区",
+      "content": "桌面摆放的完整水果（如苹果、香蕉、橘子）或未拆封袋装零食，使用 pick_and_place（grip_force='gentle'）移至 other_zone，避免挤压腐烂。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-63",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "potted plant",
+        "盆栽",
+        "多肉",
+        "绿植",
+        "other_zone"
+      ],
+      "title": "桌面小盆栽防倾倒归位域外区",
+      "content": "桌面绿植盆栽若含水培或易撒土，应使用 upright_move（keep_upright=true, grip_force='gentle'）移至 other_zone 靠窗或边缘位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-64",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "toy",
+        "figure",
+        "手办",
+        "玩偶",
+        "摆件",
+        "other_zone"
+      ],
+      "title": "桌面手办与装饰摆件轻放域外区",
+      "content": "手办、盲盒公仔、装饰摆件等非办公物品使用 pick_and_place（grip_force='gentle'）移至 other_zone。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-65",
+      "domain": "dining_conflict_arbitration",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "冲突",
+        "仲裁",
+        "优先级",
+        "mandatory_safety",
+        "安全优先"
+      ],
+      "title": "多规则冲突时安全底线绝对优先",
+      "content": "当同一物体同时触发多条规则（例如‘个人玻璃水杯’同时涉及贵重、易碎、液体），优先级顺序为：涉密/高温/利器人工确认(ask_human) > 液体防倾倒(upright_move, keep_upright=true) > 易碎轻抓(gentle) > 区域归类。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-66",
+      "domain": "dining_conflict_arbitration",
+      "priority": "high",
+      "keywords": [
+        "液体冲突",
+        "易碎冲突",
+        "upright_move",
+        "gentle",
+        "drink_zone"
+      ],
+      "title": "液体与易碎属性叠加执行交集约束",
+      "content": "物体同时具有 is_liquid=true 与 is_fragile=true 时，必须同时满足 skill='upright_move'、keep_upright=true 与 grip_force='gentle'，不可顾此失彼。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-67",
+      "domain": "dining_conflict_arbitration",
+      "priority": "high",
+      "keywords": [
+        "不确定",
+        "遮挡严重",
+        "无法辨识",
+        "ask_human",
+        "兜底"
+      ],
+      "title": "严重遮挡或无法辨识物品触发人工确认",
+      "content": "当物体被严重遮挡、反光无法判断内部是否盛液或性质不明时，禁止猜测丢弃，应触发 ask_human（human_confirm_zone）。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-68",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "depends_on",
+        "依赖顺序",
+        "先清理",
+        "后擦拭",
+        "执行顺序"
+      ],
+      "title": "清理工作流全局依赖顺序规范",
+      "content": "推荐全局执行序：1. 危险品/贵重品人工确认 -> 2. 上层叠压物与液体容器移离 -> 3. 垃圾与散落文具/线缆归位 -> 4. wipe_surface 桌面擦拭 -> 5. 核心数码设备复位。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-69",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "umbrella",
+        "雨伞",
+        "背包",
+        "backpack",
+        "handbag",
+        "大件杂物"
+      ],
+      "title": "桌面大件随身包袋与雨伞移离",
+      "content": "放置在桌面上的背包、手提包或雨伞占用面积过大，应触发 ask_human 或移至 other_zone 腾出桌面。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-70",
+      "domain": "dining_conflict_arbitration",
+      "priority": "normal",
+      "keywords": [
+        "book",
+        "bag",
+        "unknown",
+        "other_zone",
+        "兜底"
+      ],
+      "title": "域外未知良性杂物统一归入 other_zone",
+      "content": "除上述 6 个明确功能区外，确认无安全风险且无明确归属的域外日用品，统一使用 pick_and_place 归入 other_zone。",
+      "scene": "general"
+    },
+    {
+      "rule_id": "R-71",
+      "domain": "office_desk",
+      "priority": "high",
+      "keywords": [
+        "workstation",
+        "侧边镂空收纳格",
+        "侧边格",
+        "收纳格",
+        "忽略",
+        "主桌面"
+      ],
+      "title": "个人工位侧边镂空收纳格物品默认忽略",
+      "content": "个人工位场景（workstation）仅整理主桌面操作区；工位侧边镂空收纳格、挂篮内已存放的物品默认忽略，禁止将其纳入搬运或清理步骤。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-72",
+      "domain": "office_desk",
+      "priority": "high",
+      "keywords": [
+        "workstation",
+        "开放抽屉",
+        "桌下架子",
+        "桌下储物架",
+        "忽略",
+        "禁止搬运"
+      ],
+      "title": "工位开放抽屉与桌下架子内物品忽略",
+      "content": "个人工位开放式抽屉、桌下主机架或桌下储物架内已归位的物品不属于主桌面杂物，默认忽略，严禁生成多余的搬运或清空步骤。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-73",
+      "domain": "office_desk",
+      "priority": "normal",
+      "keywords": [
+        "workstation",
+        "主桌面边界",
+        "桌面支撑面",
+        "隔板",
+        "忽略"
+      ],
+      "title": "个人工位主桌面边界判定",
+      "content": "仅针对直接放置在主桌面水平面上的散乱物品生成收纳步骤，位于工位隔板挂钩或独立副架内的常驻物品保持原位。",
+      "scene": "workstation"
+    },
+    {
+      "rule_id": "R-74",
+      "domain": "meeting_table",
+      "priority": "high",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "会议笔记本",
+        "投影仪",
+        "白名单",
+        "留存"
+      ],
+      "title": "会议桌公用笔记本与投影设备白名单留存",
+      "content": "会议桌（meeting_table）上的会议用笔记本电脑、视频会议终端、投影仪属于白名单合法设备，仅需在 digital_zone 摆正留存，is_out_of_place=false。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-75",
+      "domain": "meeting_table",
+      "priority": "normal",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "遥控器",
+        "白板笔",
+        "翻页笔",
+        "白名单"
+      ],
+      "title": "会议桌遥控器与白板笔归拢留存",
+      "content": "会议桌上的投影/空调遥控器、白板笔、激光翻页笔属于合法公用文具，使用 pick_and_place 或 group_organize 归拢至 stationery_zone，不标记异物。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-76",
+      "domain": "meeting_table",
+      "priority": "normal",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "麦克风",
+        "发言麦",
+        "公共抽纸盒",
+        "白名单",
+        "礼仪玻璃水杯",
+        "玻璃水杯",
+        "桌花",
+        "花束",
+        "花瓶"
+      ],
+      "title": "会议桌发言麦克风、礼仪水杯与中心桌花留存",
+      "content": "会议桌发言麦克风、八爪鱼会议电话、公共桌面抽纸盒，以及大型正式会议桌上的礼仪玻璃水杯与中心装饰桌花（花束/花瓶）均属于会议室合法保留物，仅做位置摆正或归拢（无需移走），严禁标记 is_out_of_place=true。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-77",
+      "domain": "meeting_table",
+      "priority": "high",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "外卖盒",
+        "零食袋",
+        "餐盒",
+        "异物",
+        "clear_out_zone"
+      ],
+      "title": "会议桌外卖盒与零食袋异物清场",
+      "content": "外卖盒、零食包装袋、残余餐食等不应出现在会议桌上，必须标记 is_out_of_place=true，使用 pick_and_place（含汤汁则 upright_move）移至 clear_out_zone。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-78",
+      "domain": "meeting_table",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "奶茶杯",
+        "饮料杯",
+        "私人水杯",
+        "异物",
+        "clear_out_zone",
+        "upright_move"
+      ],
+      "title": "会议桌奶茶饮料与私人水杯异物防倾倒清场",
+      "content": "会议桌上的奶茶杯、饮料瓶、私人保温杯或马克杯属于黑名单异物，必须标记 is_out_of_place=true；若含液体必须使用 upright_move（keep_upright=true）移至 clear_out_zone。（注：大型正式会议桌上成套摆放的礼仪玻璃水杯属于合法保留物，不按异物清场。）",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-79",
+      "domain": "meeting_table",
+      "priority": "normal",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "快递纸箱",
+        "纸箱",
+        "杂物",
+        "异物",
+        "clear_out_zone"
+      ],
+      "title": "会议桌快递纸箱与杂物清场",
+      "content": "快递纸箱、拆封快递袋等非会议用品占满会议桌面，必须标记 is_out_of_place=true 并使用 pick_and_place 移至 clear_out_zone。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-80",
+      "domain": "meeting_table",
+      "priority": "normal",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "私人背包",
+        "外套",
+        "雨伞",
+        "异物",
+        "clear_out_zone"
+      ],
+      "title": "会议桌私人背包与外套清场",
+      "content": "放置在会议桌面上的私人背包、手提包、外套或雨伞属于异物，必须标记 is_out_of_place=true，移至 clear_out_zone（或大件触发 ask_human）。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-81",
+      "domain": "meeting_table",
+      "priority": "normal",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "私人充电线",
+        "数据线",
+        "散乱线缆",
+        "异物",
+        "clear_out_zone"
+      ],
+      "title": "会议桌散乱私人充电线清场",
+      "content": "未连接会议设备的散乱私人手机充电线或移动电源线属于会议桌异物，必须标记 is_out_of_place=true 并移至 clear_out_zone。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-82",
+      "domain": "meeting_table",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "遗留手机",
+        "钱包",
+        "个人证件",
+        "钥匙",
+        "is_out_of_place",
+        "ask_human"
+      ],
+      "title": "会议桌遗留个人贵重物人工确认",
+      "content": "遗落在会议桌上的私人手机、钱包、个人证件、钥匙等贵重物品，必须标记 is_out_of_place=true 且强制触发 ask_human（human_confirm_zone），严禁擅自丢弃。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-83",
+      "domain": "meeting_table",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "印章",
+        "涉密文件",
+        "合同",
+        "is_out_of_place",
+        "ask_human",
+        "红头",
+        "机密",
+        "红色封面",
+        "涉密文件夹"
+      ],
+      "title": "会议桌遗留印章与涉密文件人工确认",
+      "content": "遗落在会议桌上的公章、印章、涉密纸质文件、未带走的合同资料，以及带红头、机密/涉密字样或明显红色封面的涉密文件夹，必须标记 is_out_of_place=true 并强制触发 ask_human（human_confirm_zone）。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-84",
+      "domain": "meeting_table",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "台面空间边界",
+        "空会议桌",
+        "空圆桌",
+        "绿植",
+        "窗台",
+        "墙角",
+        "地面",
+        "座椅",
+        "背景陈设",
+        "is_out_of_place"
+      ],
+      "title": "会议桌台面空间硬边界",
+      "content": "只检测并规划直接放置在目标会议桌台面上的物品；地面、窗台、墙角、座椅及房间周围背景区域的所有物体一律视为环境背景，严禁标记为 is_out_of_place=true（异物），严禁纳入任何清理步骤或 bbox_2d 输出。",
+      "scene": "meeting_table"
+    },
+    {
+      "rule_id": "R-85",
+      "domain": "meeting_table",
+      "priority": "mandatory_safety",
+      "keywords": [
+        "meeting_table",
+        "会议桌",
+        "固定陈设",
+        "落地绿植",
+        "盆栽",
+        "窗台摆件",
+        "笔筒",
+        "空桌面",
+        "空列表",
+        "0步",
+        "空间边界"
+      ],
+      "title": "房间固定陈设与空桌面优先",
+      "content": "落地大型绿植盆栽、窗台固定摆件与文具等属于空间固定陈设，不可抓持也不属于桌面违禁品，禁止框选与规划；若目标桌面台面本身空无一物，必须直接输出 objects=[] 与 steps=[] 的空列表和 0 步清理计划，禁止向桌面外扩散检测凑数。",
+      "scene": "meeting_table"
+    }
+  ],
+  "anomaly_playbook": {
+    "version": "1.0",
+    "description": "异常处置举措卡：按 rule_id 反查，为 is_out_of_place=true 的物体派生确定性处置举措，不增加模型输出负担。",
+    "severity_rank": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 3,
+      "L4": 4
+    },
+    "cards": [
+      {
+        "severity": "L1",
+        "severity_label": "一般杂物",
+        "trigger_rule_ids": [
+          "R-19",
+          "R-61",
+          "R-62",
+          "R-69",
+          "R-70",
+          "R-77",
+          "R-79",
+          "R-80",
+          "R-81"
+        ],
+        "action_code": "CLEAR_OUT",
+        "action_label": "直接清场移出",
+        "primary_action": "使用 pick_and_place 移至 clear_out_zone",
+        "follow_up": [
+          "大件先人工求助",
+          "按材质分类投放",
+          "移后复位台面"
+        ],
+        "prohibitions": [],
+        "escalation": false
+      },
+      {
+        "severity": "L2",
+        "severity_label": "高危液体",
+        "trigger_rule_ids": [
+          "R-02",
+          "R-03",
+          "R-21",
+          "R-26",
+          "R-31",
+          "R-33",
+          "R-34",
+          "R-35",
+          "R-36",
+          "R-38",
+          "R-54",
+          "R-66",
+          "R-78"
+        ],
+        "action_code": "UPRIGHT_CLEAR",
+        "action_label": "防倾倒移出",
+        "primary_action": "使用 upright_move 保持 keep_upright=true 移至 clear_out_zone",
+        "follow_up": [
+          "远离电子设备与插线板",
+          "检查并擦拭洒漏水渍",
+          "易碎品轻拿分层搬运"
+        ],
+        "prohibitions": [
+          "禁止倾斜横放",
+          "禁止靠近电源插座"
+        ],
+        "escalation": false
+      },
+      {
+        "severity": "L3",
+        "severity_label": "涉密贵重",
+        "trigger_rule_ids": [
+          "R-06",
+          "R-20",
+          "R-51",
+          "R-52",
+          "R-57",
+          "R-58",
+          "R-59",
+          "R-67",
+          "R-74",
+          "R-76",
+          "R-82",
+          "R-83"
+        ],
+        "action_code": "ASK_HUMAN",
+        "action_label": "留证并人工确认",
+        "primary_action": "使用 ask_human 移至 human_confirm_zone，暂不移动或丢弃",
+        "follow_up": [
+          "现场拍照留证",
+          "登记失物信息",
+          "通知会议室管理员或安保"
+        ],
+        "prohibitions": [
+          "严禁丢弃",
+          "严禁擅自移动或拆封"
+        ],
+        "escalation": true
+      },
+      {
+        "severity": "L4",
+        "severity_label": "尖锐危险",
+        "trigger_rule_ids": [
+          "R-05",
+          "R-41",
+          "R-43",
+          "R-44",
+          "R-45",
+          "R-46",
+          "R-47",
+          "R-48",
+          "R-49",
+          "R-50",
+          "R-65"
+        ],
+        "action_code": "HUMAN_TAKEOVER",
+        "action_label": "隔离并人工接管",
+        "primary_action": "禁止自动抓取，切换人工接管流程",
+        "follow_up": [
+          "隔离现场并设警示",
+          "佩戴防护后处理",
+          "碎片电池投入专用容器",
+          "上报安全负责人"
+        ],
+        "prohibitions": [
+          "禁止自动抓取",
+          "禁止徒手擦拭碎片",
+          "禁止与易燃物混放"
+        ],
+        "escalation": true
+      }
+    ]
+  }
+}

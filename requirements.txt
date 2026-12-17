@@ -1,0 +1,25 @@
+# Core runtime (all platforms)
+requests>=2.31
+PyYAML>=6.0
+Pillow>=10.0
+numpy>=1.24
+opencv-python-headless>=4.8
+PySide6>=6.6
+pydantic>=2.5
+jieba>=0.42
+rank-bm25>=0.2.2
+
+# Testing
+pytest>=7.4
+
+# Optional: dense / hybrid retrieval.
+# Default rag.retriever_type in config/model_config.yaml is "bm25", which needs
+# NONE of the following. Install them only if you switch to vector/hybrid and
+# provide your own local embedding model.
+# faiss-cpu>=1.7
+# onnxruntime>=1.16
+# tokenizers>=0.15
+
+# Optional on Windows only: friendly DirectShow camera names.
+# The app works without it; it falls back to index + frame probing.
+# pygrabber>=0.1; sys_platform == "win32"

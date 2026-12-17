@@ -1,0 +1,27 @@
+{
+  "description": "两条纯虚构的通用办公示例规则，用于演示 ingest_rules.py 自定义扩展。",
+  "rules": [
+    {
+      "domain": "meeting_table",
+      "scene": "meeting_table",
+      "priority": "normal",
+      "keywords": ["白板", "白板笔", "marker", "whiteboard", "会议"],
+      "title": "会议室白板使用后擦拭",
+      "content": "会议结束后，若白板上有明显书写痕迹，应先用板擦清除字迹，再将白板笔归位至会议桌文具区；该动作属于通用会议室整理，不涉及任何单位内部制度。",
+      "action_skill": "wipe_surface",
+      "target_zone": "stationery_zone",
+      "action_steps": ["使用板擦清除白板字迹", "将白板笔归位至 stationery_zone"]
+    },
+    {
+      "domain": "workstation",
+      "scene": "workstation",
+      "priority": "high",
+      "keywords": ["电源", "插线板", "下班", "断电", "power"],
+      "title": "下班桌面电源核查",
+      "content": "离开工位前若发现桌面存在通电的加热设备、充电器或插线板长期空载，应使用 ask_human 提醒人工核查并关闭电源，禁止模型直接插拔已连接设备的线缆。",
+      "action_skill": "ask_human",
+      "target_zone": "human_confirm_zone",
+      "action_steps": ["使用 ask_human 提醒人工核查桌面电源", "确认后再离开"]
+    }
+  ]
+}

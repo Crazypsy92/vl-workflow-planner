@@ -1,0 +1,31 @@
+# RealSense D435i 采集配置（vl_workflow_planner 外接摄像头）
+# 由 src/camera_capture.py 读取；与模型配置 config/model_config.yaml 相互独立。
+
+driver: pyrealsense2   # 仅支持 LibreRealSense 官方 Python 绑定
+
+device:
+  serial: ""            # 留空 = 使用第一台可用设备；原真机序列号 833612070842
+  product_id: ""        # 可选，进一步限定设备型号
+
+stream:
+  color:
+    enabled: true
+    width: 1280
+    height: 720
+    fps: 30
+    format: bgr8        # bgr8 可直接送入 OpenCV / VL 客户端
+  depth:
+    enabled: true
+    width: 1280
+    height: 720
+    fps: 30
+    format: z16
+  align_to_color: true  # 深度帧对齐到彩色帧，便于像素级对应
+
+capture:
+  timeout_ms: 5000
+  warmup_frames: 3      # 丢弃前 N 帧，避免自动曝光尚未稳定
+  retry_on_timeout: 1
+
+output:
+  save_dir: outputs/camera_captures
